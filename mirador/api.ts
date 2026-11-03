@@ -80,6 +80,12 @@ export interface CanvasTool<Data = unknown> {
   input: Record<string, unknown>;
   /** Resolves to the text the agent gets. What it throws reaches the agent as a tool error, so its message should say what would work. */
   run(input: unknown, context: CanvasToolContext<Data>): string | Promise<string>;
+  /**
+   * Run again with the same input, it makes the same items: it reads nothing that changes, such as files, and its
+   * prompts and conversations aren't needed. Mirador then runs a continued session's calls of it again, so their items
+   * come back; with prompt doing nothing and startConversation throwing.
+   */
+  rebuiltFromInput?: boolean;
 }
 
 /** What the agent hears with the user's next message; heard() runs once that message went. */

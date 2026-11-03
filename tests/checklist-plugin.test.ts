@@ -10,10 +10,14 @@ type Mirador = {
   host: typeof import("../../visualized-claude-sessions/tests/canvas-plugin-host.ts");
   harnesses: typeof import("../../visualized-claude-sessions/host/acp/harnesses.ts");
   guidance: typeof import("../../visualized-claude-sessions/host/canvas/guidance.ts");
+  canvasCalls: typeof import("../../visualized-claude-sessions/host/canvas/canvas-calls.ts");
+  canvasService: typeof import("../../visualized-claude-sessions/host/canvas/service.ts");
 };
 const { canvasPluginHost } = (await import(join(miradorDir, "tests", "canvas-plugin-host.ts"))) as Mirador["host"];
 const { claudeSessionMeta } = (await import(join(miradorDir, "host", "acp", "harnesses.ts"))) as Mirador["harnesses"];
 const { canvasInstructions, canvasUseGuidance } = (await import(join(miradorDir, "host", "canvas", "guidance.ts"))) as Mirador["guidance"];
+const { rebuildCanvas } = (await import(join(miradorDir, "host", "canvas", "canvas-calls.ts"))) as Mirador["canvasCalls"];
+const { CanvasService } = (await import(join(miradorDir, "host", "canvas", "service.ts"))) as Mirador["canvasService"];
 
 /** A plugins folder holding this checkout, built, as Mirador installs it. */
 function pluginsFolderWithThisPlugin() {
@@ -31,7 +35,26 @@ const release = { title: "Release", sections: [{ items: [{ id: "tests", text: "R
 const dataOf = (item: PluginCanvasItem | undefined) => item?.data as Checklist;
 const doneStates = (item: PluginCanvasItem | undefined) => dataOf(item).sections.flatMap(({ items }) => items.map(({ done }) => done));
 
+/** A checklist tool call as a continued session's history has it: named, then its input, then its result. */
+const replayedCall = (id: string, tool: string, input: object) =>
+  [
+    { sessionUpdate: "tool_call", toolCallId: id, title: `mcp__canvas__${tool}`, kind: "other", status: "pending" },
+    { sessionUpdate: "tool_call_update", toolCallId: id, rawInput: input },
+    { sessionUpdate: "tool_call_update", toolCallId: id, status: "completed", content: [{ type: "content", content: { type: "text", text: "Done." } }] },
+  ].map((update) => ({ type: "acp", update }));
+
 describe("the checklist plugin", () => {
+  test("a continued session's checklist comes back with the items the agent ticked", async () => {
+    const { store, plugins, items } = await setUp();
+    const hub = { publishToConversation: () => {}, isShown: () => false };
+    const canvas = new CanvasService(store, hub as never, { questionsChanged: () => {} } as never, { notify: () => {} } as never, ["http://127.0.0.1:4601"]);
+    const events = [...replayedCall("t1", "checklist", release), ...replayedCall("t2", "update_checklist", { items: [{ id: "tests", done: true }] })];
+    await rebuildCanvas("c1", events.map((event, index) => ({ seq: index + 1, at: index + 1, event })) as never, canvas, plugins);
+    expect(items()).toHaveLength(1);
+    expect(items()[0]!.title).toBe("Release");
+    expect(doneStates(items()[0])).toEqual([true, false]);
+  });
+
   test("update_checklist describes an item's fields once, in addItems", async () => {
     const { mcpRequest } = await setUp();
     const { tools } = await mcpRequest("tools/list", {});

@@ -148,6 +148,7 @@ const host: CanvasHost<Checklist> = {
       description:
         "Publish a checklist of the steps of your work in a tab beside the user's canvas, and tick its items with update_checklist as you finish them. The user sees how far along you are, and can tick items too: you hear of their ticks with their next message or in update_checklist's result. Each item is yours, the user's or both of yours to do. A conversation has one checklist: publishing again replaces it, and items with the same ids keep their ticks unless you pass done. If the user dismisses the checklist, don't publish it again unless they ask for one.",
       input: checklistInput,
+      rebuiltFromInput: true,
       run(input, context) {
         const request = input as ChecklistRequest;
         const replaced = newestChecklist(context);
@@ -160,6 +161,7 @@ const host: CanvasHost<Checklist> = {
       description:
         "Change the checklist already beside the canvas, in place: tick or untick items, reword them, hand them over, add or take them out, by the ids you gave them. The items you change flash once for the user. The result tells you what the user ticked or unticked since you last heard. Unknown ids change nothing; the result lists them.",
       input: checklistEditInput,
+      rebuiltFromInput: true,
       run(input, context) {
         const current = newestChecklist(context);
         if (!current) throw new ChecklistProblems(["This conversation has no checklist; publish one with the checklist tool."], CHECKLIST_NOT_CHANGED);

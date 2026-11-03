@@ -2,7 +2,7 @@
   "name": "checklist",
   "title": "Checklist",
   "icon": "icon.svg",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "api": 3,
   "canvas": { "host": "host.ts", "view": "dist/view.js" },
   "build": "bun install --frozen-lockfile && bun run build"
