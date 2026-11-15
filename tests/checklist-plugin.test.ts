@@ -68,7 +68,7 @@ describe("the checklist plugin", () => {
     const { guidance } = plugins;
     expect(guidance.toolNames).toEqual(expect.arrayContaining(["checklist", "update_checklist"]));
     expect(claudeSessionMeta("often", { canvasPlugins: guidance }).claudeCode.options.allowedTools).toEqual(expect.arrayContaining(["mcp__canvas__checklist", "mcp__canvas__update_checklist"]));
-    expect(canvasInstructions("http://127.0.0.1:4601", guidance)).toContain("\"change some answers\" as options.\n- checklist: when you work through several steps,");
+    expect(canvasInstructions("http://127.0.0.1:4601", guidance)).toContain("More canvas tools:\n- checklist: for work with several steps,");
     expect(canvasUseGuidance(guidance)).toContain("add a preview when it helps.\n- checklist: work with several steps,");
   });
 

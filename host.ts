@@ -175,7 +175,7 @@ const host: CanvasHost<Checklist> = {
   },
   guidance: {
     instructions:
-      "- checklist: when you work through several steps, publish them as a checklist the user sees beside the canvas, and tick each item with update_checklist as you finish it. An item is yours, the user's or both of yours to do; the user can tick any of them, and you hear of their ticks with their next message or in update_checklist's result.",
+      "- checklist: for work with several steps, publish them as a checklist beside the canvas and tick each with update_checklist as you finish it. The user can tick items too; you hear of it with their next message or in update_checklist's result.",
     often:
       "- checklist: work with several steps, such as a feature, a release or a migration. Publish the steps before you start, tick each one with update_checklist as you finish it, and mark the ones the user has to do as theirs. The user follows along beside the chat. Your own to-do list already shows pinned under the checklist, so while a checklist tracks the work, don't keep the same steps in your to-do list too.",
   },
