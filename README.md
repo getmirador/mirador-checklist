@@ -1,12 +1,12 @@
 # Checklist for Mirador
 
-A [Mirador](https://github.com/sodre90/mirador) canvas plugin: the steps of the agent's work, in a tab beside the canvas, which the agent and the user tick as they go.
+A [Mirador](https://github.com/getmirador/mirador) canvas plugin: the steps of the agent's work, in a tab beside the canvas, which the agent and the user tick as they go.
 
 - `checklist` publishes the steps, in sections; each item is the agent's, the user's or both of theirs to do.
 - `update_checklist` ticks, rewords, hands over, adds or takes out items by id.
 - The user's ticks reach the agent with their next message. A checklist the user dismissed stays dismissed until the agent publishes a new one.
 
-Mirador installs it by itself at its first start, and it can be removed in Settings → Plugins like any plugin. To install it by hand, add `https://github.com/sodre90/mirador-checklist.git` there.
+Mirador installs it by itself at its first start, and it can be removed in Settings → Plugins like any plugin. To install it by hand, add `https://github.com/getmirador/mirador-checklist.git` there.
 
 ## Developing
 
